@@ -6,7 +6,7 @@ These are the currently supported versions of EnhancedLinq:
 
 | Version | Versions Supported with Bug Fixes | Supported with Security Updates |
 | ------- | --------------------------|------------------------------- |
-| 1.x | 1.0, 1.1 | 1.0, 1.1|   
+| 1.x | 1.1, 1.2 | 1.1, 1.2 |
 
 ## Reporting a Vulnerability
 If you wish to report a potential security vulnerability please go to the [security tab on this GitHub project](https://github.com/alastairlundy/EnhancedLinq/security) and create a new Security Vulnerability report. 
