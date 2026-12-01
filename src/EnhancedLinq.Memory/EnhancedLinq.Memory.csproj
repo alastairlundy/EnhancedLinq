@@ -13,8 +13,22 @@
         <RepositoryUrl>https://github.com/alastairlundy/EnhancedLinq</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageTags>linq, enhanced-linq, enhanced, extensions, memory, extensions</PackageTags>
-        <PackageReleaseNotes>* Updated dependencies
-- Fix Memory issues in: pool lifetime, `All`, `GetRange`, `RemoveRange`, `CountAtMost`, `ElementsAt`, `TakeWhile`, `SkipWhile`, `InsertRange`, empty `Where`/`OrderBy`, `ThenBy` chaining, `Index` re-enumeration</PackageReleaseNotes>
+        <PackageReleaseNotes>
+        ## Changes since 1.1.1
+
+### Breaking changes
+- The packages now target `net10.0` and `netstandard2.0` only. They no longer target `net8.0` or `net9.0`.
+
+### Changes
+
+#### Performance
+- `GroupBy` does one dictionary lookup per item and fills result arrays with indexed loops instead of LINQ projections.
+- Span and `ReadOnlySpan` `Exclude` write into one trimmed array instead of a `List` plus a copy. `Except` returns a trimmed slice of the output buffer instead of a second sized array.
+
+#### Build and dependencies
+- Release builds run Squash to trim unreachable IL.
+- Polyfill moves to 12.0.0, Meziantou.Analyzer to 3.0.342, Squash to 2.2.0, and the test suite to TUnit 1.87.12.
+        </PackageReleaseNotes>
         <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
         <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
         <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -22,13 +36,13 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
-        <Version>1.1.1</Version>
+        <Version>1.2.0</Version>
         <PackageId>EnhancedLinq.Memory</PackageId>
         <PolyArgumentExceptions>true</PolyArgumentExceptions>
         <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
         <TrimmerSingleWarn>false</TrimmerSingleWarn>
-        <AssemblyVersion>1.1.1</AssemblyVersion>
-        <FileVersion>1.1.1</FileVersion>
+        <AssemblyVersion>1.2.0</AssemblyVersion>
+        <FileVersion>1.2.0</FileVersion>
     </PropertyGroup>
 
     <ItemGroup>

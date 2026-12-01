@@ -12,11 +12,31 @@
         <RepositoryUrl>https://github.com/alastairlundy/Enhancedlinq</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageReleaseNotes>* Updated dependencies
-- Fix deferred single-yield state machines, shared enumerator reuse, and inverted duplicate/distinct checks (`Duplicates`, `Distinct`, `SplitBy`, `IndicesOf`, `ElementsAt`, `InsertRange`, StringSegment enumerators)
-- Fix deferred `GenerateNumberRange`, `InsertRange`, and null-safe index lookup
-- Fix bugs in: `Exclude`, `Take`/`TakeLast`, `Reverse`, `InsertRange`, `ElementsAt` with `Range`, `CountAtLeast`, `LastNIndicesOf`, `Replace`
-- Fix MsExtensions `StringSegment` bug in: `All`, `First`/`Last`, `IndexOf`/`IndicesOf`, `Split`, `GroupBy`, deferred enumeration</PackageReleaseNotes>
+        <PackageReleaseNotes>
+        ## Changes since 1.1.1
+
+### Breaking changes
+
+- The packages now target `net10.0` and `netstandard2.0` only. They no longer target `net8.0` or `net9.0`.
+
+### Changes
+
+#### Performance
+- `SplitBy` pre-sizes its chunk lists and hands them to `Current` without copying each chunk.
+- `ElementsAt` materializes the source once on the first move and indexes into it instead of rescanning with `ElementAt`.
+- Synchronous `LastIndexOf` tracks the last match in one forward pass instead of buffering the sequence with `Reverse()`.
+- String index scanning compares spans ordinally rather than allocating a substring for every candidate.
+
+#### Build and dependencies
+- Release builds run Squash to trim unreachable IL.
+- `Microsoft.Extensions.Primitives` moves to 11.0.0. Polyfill moves to 12.0.0, Meziantou.Analyzer to 3.0.342, Squash to 2.2.0, and the test suite to TUnit 1.87.12.
+
+### Fixes
+- `IndexOf(string)` sliced the search term with an index from the source string, which returned wrong results or threw `ArgumentOutOfRangeException`. It now compares span regions and no longer allocates a substring for each candidate.
+- `Exclude`, `RemoveRange`, and number-range generation with skips re-enumerated the exclusion sequence for every source element. Each now builds one `HashSet` from the exclusions, changing the scan from O(n*m) to O(n+m).
+- Concurrent index-based `RemoveRange` overloads removed `count + 1` elements when an element sat at the boundary. They now use an exclusive end bound, matching the `Memory` and `List` overloads.
+- List-based exclusion now removes every occurrence of an excluded item, matching the array overloads.
+        </PackageReleaseNotes>
         <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
         <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
         <Description>Additional LINQ style Deferred and Immediate enumeration mode extension methods for .NET . </Description>
@@ -25,13 +45,13 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
-        <Version>1.1.1</Version>
+        <Version>1.2.0</Version>
         <PackageId>EnhancedLinq</PackageId>
         <PolyArgumentExceptions>true</PolyArgumentExceptions>
         <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
         <TrimmerSingleWarn>false</TrimmerSingleWarn>
-        <AssemblyVersion>1.1.1</AssemblyVersion>
-        <FileVersion>1.1.1</FileVersion>
+        <AssemblyVersion>1.2.0</AssemblyVersion>
+        <FileVersion>1.2.0</FileVersion>
     </PropertyGroup>
 
     <ItemGroup>
